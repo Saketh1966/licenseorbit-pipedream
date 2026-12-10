@@ -1,0 +1,20 @@
+schema: workflow/2022.04
+name: LicenseOrbit — Weekly Dormant SaaS Seat Reclamation
+settings:
+  error_notification: true
+triggers:
+  - id: cron_weekly_saas_audit
+    type: schedule
+    cron: "0 6 * * 1"
+    timezone: UTC
+steps:
+  - namespace: fetch_and_score_seats
+    uses: ./components/audit_dormant_seats.mjs
+    props:
+      apiBaseUrl: http://licenseorbit-api:8000
+      inactivityCutoffDays: 45
+  - namespace: execute_reclamation
+    uses: ./components/reclaim_license_step.py
+    props:
+      apiBaseUrl: http://licenseorbit-api:8000
+      dryRun: true

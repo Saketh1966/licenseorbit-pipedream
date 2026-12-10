@@ -1,0 +1,14 @@
+{
+  "seats_audited": 200,
+  "audit_latency_ms": 6.44,
+  "baseline_annual_saas_spend_usd": 129120.0,
+  "optimized_annual_saas_spend_usd": 97440.0,
+  "annualized_savings_usd": 31680.0,
+  "saas_spend_reduction_pct": 24.54,
+  "dormant_seats_reclaimed": 40,
+  "read_only_seats_downgraded": 40,
+  "vip_seats_safely_preserved": 14,
+  "naive_auto_renew_savings_usd": 0.0,
+  "audit_chain_valid": true,
+  "pipedream_bundle_valid": true
+}

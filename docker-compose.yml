@@ -1,0 +1,10 @@
+services:
+  licenseorbit-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      LICENSEORBIT_DB_PATH: /app/data/licenseorbit.db
+      LICENSEORBIT_API_KEY: ${LICENSEORBIT_API_KEY:-dev-licenseorbit-key-change-me}
+    volumes:
+      - ./data:/app/data
